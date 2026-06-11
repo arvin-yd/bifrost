@@ -1,5 +1,5 @@
 # --- UI Build Stage: Build the React + Vite frontend ---
-  FROM node:25-alpine3.23@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS ui-builder
+  FROM ais-acr-registry.cn-chengdu.cr.aliyuncs.com/infra/node:25-alpine3.23 AS ui-builder
   WORKDIR /app
 
   # Apply latest alpine security patches before installing packages
@@ -17,7 +17,7 @@
   # Skip the copy-build step since we'll copy the files in the Go build stage
   
   # --- Go Build Stage: Compile the Go binary ---
-  FROM golang:1.26.4-alpine3.23@sha256:f23e8b227fb4493eabe03bede4d5a32d04092da71962f1fb79b5f7d1e6c2a17f AS builder
+  FROM ais-acr-registry.cn-chengdu.cr.aliyuncs.com/infra/golang:1.26.4-alpine3.23 AS builder
   WORKDIR /app
   
   # Install dependencies including gcc for CGO and sqlite (with latest security patches)
@@ -51,7 +51,7 @@
   RUN test -f /app/main || (echo "Build failed" && exit 1)
   
   # --- Runtime Stage: Minimal runtime image ---
-  FROM alpine:3.23.4@sha256:5b10f432ef3da1b8d4c7eb6c487f2f5a8f096bc91145e68878dd4a5019afde11
+  FROM ais-acr-registry.cn-chengdu.cr.aliyuncs.com/infra/alpine:3.23.4
   WORKDIR /app
   
   # Install runtime dependencies for CGO-enabled binary
